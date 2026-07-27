@@ -6,6 +6,16 @@ This project was built as part of the **Digital Heroes Software Development (SDE
 
 ---
 
+## Live Demo
+
+**Application:** https://page-pulse-ac35.onrender.com
+
+## Repository
+
+**GitHub:** https://github.com/taniyakanwar/page-pulse
+
+---
+
 ## Features
 
 * Audit any public HTTP/HTTPS website
@@ -16,7 +26,7 @@ This project was built as part of the **Digital Heroes Software Development (SDE
 * Detect images missing `alt` attributes
 * Calculate approximate visible word count
 * Detect canonical URL, robots meta tag, language, viewport, and charset
-* Check for robots.txt and sitemap.xml
+* Check for `robots.txt` and `sitemap.xml`
 * Analyze internal and external links
 * Generate an overall SEO score and recommendations
 * Handle invalid URLs, DNS failures, private IPs, timeouts, oversized responses, and non-HTML content gracefully
@@ -43,6 +53,10 @@ This project was built as part of the **Digital Heroes Software Development (SDE
 
 * `node:test`
 * `node:assert/strict`
+
+### Deployment
+
+* Render
 
 No external runtime dependencies are used.
 
@@ -71,25 +85,25 @@ page-pulse/
 
 ## Installation
 
-Clone the repository.
+Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/taniyakanwar/page-pulse.git
 ```
 
-Move into the project directory.
+Move into the project directory:
 
 ```bash
 cd page-pulse
 ```
 
-Install dependencies.
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-Start the application.
+Start the application:
 
 ```bash
 npm start
@@ -106,6 +120,26 @@ For development mode:
 ```bash
 npm run dev
 ```
+
+---
+
+## Usage
+
+1. Start the application.
+
+```bash
+npm start
+```
+
+2. Open your browser and visit:
+
+```text
+http://localhost:3000
+```
+
+3. Enter any valid URL (for example, `https://example.com`) and click **Audit**.
+
+4. Review the generated report containing SEO, accessibility, and page health metrics.
 
 ---
 
@@ -152,7 +186,7 @@ POST /api/audit
 }
 ```
 
-Common error codes include:
+### Common Error Codes
 
 * `INVALID_URL`
 * `INVALID_HOST`
@@ -168,20 +202,20 @@ Common error codes include:
 
 ## Running Tests
 
-Run all unit tests using:
+Run the complete test suite:
 
 ```bash
 npm test
 ```
 
-The test suite validates the core parsing logic, including:
+The tests cover:
 
 * Valid HTML parsing (happy path)
 * Missing page title
 * Missing meta description
 * Multiple H1 headings
-* Image accessibility (`alt` attributes)
-* Empty HTML input
+* Images missing `alt` attributes
+* Empty HTML handling
 * URL normalization
 * Invalid URL validation
 * Unsupported protocol handling
@@ -192,48 +226,46 @@ The test suite validates the core parsing logic, including:
 
 ### 1. Zero External Dependencies
 
-I intentionally built the application using only Node.js built-in modules instead of frameworks such as Express or libraries like Axios and Cheerio.
+The application is built entirely using Node.js built-in modules instead of frameworks such as Express or libraries like Axios and Cheerio.
 
 **Reasoning**
 
-* Smaller project footprint
-* Faster startup
-* No dependency vulnerabilities
-* Demonstrates understanding of the native Node.js APIs
+* Keeps the project lightweight.
+* Eliminates third-party runtime dependencies.
+* Reduces security and maintenance overhead.
+* Demonstrates understanding of native Node.js APIs.
 
 ---
 
 ### 2. Separation of Responsibilities
 
-The application separates the HTTP server (`server.js`) from the auditing and parsing logic (`audit.js`).
+The HTTP server (`server.js`) is separated from the auditing and parsing logic (`audit.js`).
 
 **Reasoning**
 
-* Easier maintenance
-* Better code organization
-* Parsing logic can be tested independently
-* Simpler future enhancements
+* Improves maintainability.
+* Makes the code easier to understand.
+* Allows the parsing logic to be unit tested independently.
+* Simplifies future feature additions.
 
 ---
 
 ### 3. Defensive Input Validation
 
-The application validates URLs before making network requests and performs DNS resolution to reject invalid or private network hosts.
+The application validates URLs before making requests and rejects invalid or private network hosts.
 
 **Reasoning**
 
-* Prevents unnecessary requests
-* Improves security
-* Produces meaningful error messages instead of unexpected crashes
-* Makes the API more predictable for clients
+* Prevents unnecessary network requests.
+* Improves security.
+* Produces clear and consistent error messages.
+* Makes the API predictable and reliable.
 
 ---
 
 ## Error Handling
 
-The application is designed to fail gracefully.
-
-It handles:
+The application gracefully handles:
 
 * Invalid URLs
 * Unsupported protocols
@@ -245,36 +277,24 @@ It handles:
 * Non-HTML responses
 * Invalid JSON requests
 
-All errors return structured JSON responses without exposing internal implementation details.
+All failures return structured JSON responses without exposing internal implementation details.
 
 ---
 
 ## Future Improvements
 
-Given additional development time, I would:
+With additional development time, I would:
 
-* Replace the lightweight HTML parsing approach with a standards-compliant HTML parser for improved handling of malformed documents.
-* Add caching to avoid repeatedly auditing the same URLs.
+* Replace the lightweight HTML parsing approach with a standards-compliant HTML parser for better handling of malformed HTML.
+* Add caching to reduce repeated audits of the same URL.
 * Expand accessibility checks (form labels, heading hierarchy, ARIA attributes).
 * Add integration tests for the HTTP API.
-* Containerize the application using Docker and configure a CI pipeline to run tests automatically.
-
----
-
-## Live Demo
-
-**Application:** `<https://page-pulse-ac35.onrender.com>`
-
----
-
-## Repository
-
-**GitHub:** `<https://github.com/taniyakanwar/page-pulse>`
+* Containerize the application using Docker and configure a CI pipeline for automated testing and deployment.
 
 ---
 
 ## Credit
 
-Built for **Digital Heroes Training Task**.
+This project was built for the **Digital Heroes Training Task**.
 
-Footer credit included in the deployed application as required.
+The deployed application includes the required footer attribution linking to **https://digitalheroesco.com**.
