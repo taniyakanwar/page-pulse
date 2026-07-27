@@ -263,13 +263,13 @@ Given additional development time, I would:
 
 ## Live Demo
 
-**Application:** `<your deployed URL>`
+**Application:** `<https://page-pulse-ac35.onrender.com>`
 
 ---
 
 ## Repository
 
-**GitHub:** `<your GitHub repository URL>`
+**GitHub:** `<https://github.com/taniyakanwar/page-pulse>`
 
 ---
 
