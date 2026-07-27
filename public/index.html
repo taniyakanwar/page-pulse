@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Page Pulse audits a URL for SEO, usability, performance, links, and technical signals.">
+    <title>Page Pulse</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Page Pulse home">
+        <span class="brand-mark">P</span>
+        <span>Page Pulse</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#report">Report</a>
+        <a href="#recommendations">Recommendations</a>
+      </nav>
+      <a class="header-action" href="https://digitalheroesco.com" target="_blank" rel="noreferrer">Training Task</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">SEO audit and page quality scanner</p>
+        <h1 id="page-title">Website Audit Report Tool</h1>
+        <p class="intro">Run a practical audit for any public HTML page and get SEO, usability, performance, links, social, and technical signals in one polished report.</p>
+
+        <form class="audit-form" id="audit-form">
+          <label class="sr-only" for="url-input">Website URL</label>
+          <input id="url-input" name="url" type="text" inputmode="url" autocomplete="url" placeholder="Example.com" required>
+          <button type="submit" id="audit-button">Audit</button>
+        </form>
+        <p class="form-hint">Enter a URL address and get a free website analysis.</p>
+      </section>
+
+      <section class="status-panel" id="status-panel" aria-live="polite">
+        <p>Enter a URL to generate a detailed report.</p>
+      </section>
+
+      <section class="feature-strip" id="features" aria-label="Included audit categories">
+        <article>
+          <span>01</span>
+          <strong>On-Page SEO</strong>
+          <p>Titles, meta descriptions, headings, keywords, and content depth.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <strong>Links</strong>
+          <p>Internal, external, nofollow, and human-friendly URL signals.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <strong>Usability</strong>
+          <p>Viewport, language, favicon, email privacy, and document quality.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <strong>Technical</strong>
+          <p>Canonical, robots.txt, sitemap, analytics, schema, and HTTPS checks.</p>
+        </article>
+      </section>
+
+      <section class="report is-hidden" id="report" aria-label="Audit report">
+        <div class="report-top">
+          <article class="score-card">
+            <div class="score-ring" id="score-ring">
+              <span id="score-value">0</span>
+              <small id="grade-value">-</small>
+            </div>
+            <div>
+              <p class="eyebrow">Audit results</p>
+              <h2 id="result-title">Your page report is ready</h2>
+              <p id="result-summary">Review the checks below to improve this page.</p>
+              <p class="report-meta" id="report-meta">Generated just now</p>
+            </div>
+          </article>
+
+          <div class="category-grid" id="category-grid"></div>
+        </div>
+
+        <section class="recommendations" id="recommendations">
+          <div class="section-heading">
+            <p class="eyebrow">Action plan</p>
+            <h2>Recommendations</h2>
+          </div>
+          <div class="recommendation-list" id="recommendation-list"></div>
+        </section>
+
+        <div class="report-grid">
+          <article class="panel wide">
+            <div class="section-heading">
+              <p class="eyebrow">Search appearance</p>
+              <h2>SERP Snippet Preview</h2>
+            </div>
+            <div class="serp-preview">
+              <cite id="serp-site">example.com</cite>
+              <h3 id="serp-title">Page title</h3>
+              <p id="serp-description">Meta description preview will appear here.</p>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="section-heading">
+              <p class="eyebrow">Core metrics</p>
+              <h2>Page Snapshot</h2>
+            </div>
+            <dl class="snapshot-list" id="snapshot-list"></dl>
+          </article>
+
+          <article class="panel">
+            <div class="section-heading">
+              <p class="eyebrow">Headings</p>
+              <h2>Header Structure</h2>
+            </div>
+            <div class="bar-list" id="heading-bars"></div>
+          </article>
+
+          <article class="panel wide">
+            <div class="section-heading">
+              <p class="eyebrow">Keyword consistency</p>
+              <h2>Top Page Keywords</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Keyword</th>
+                    <th>Frequency</th>
+                    <th>Title</th>
+                    <th>Meta</th>
+                    <th>Headings</th>
+                  </tr>
+                </thead>
+                <tbody id="keyword-table"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="section-heading">
+              <p class="eyebrow">Links</p>
+              <h2>On-Page Link Structure</h2>
+            </div>
+            <div class="donut-row">
+              <div class="mini-donut" id="link-donut"></div>
+              <dl class="snapshot-list compact" id="link-list"></dl>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="section-heading">
+              <p class="eyebrow">Images</p>
+              <h2>Alt Attribute Coverage</h2>
+            </div>
+            <div class="progress-block">
+              <div class="progress-track"><span id="image-progress"></span></div>
+              <p id="image-summary">No image data yet.</p>
+            </div>
+            <ul class="muted-list" id="missing-alt-list"></ul>
+          </article>
+
+          <article class="panel">
+            <div class="section-heading">
+              <p class="eyebrow">Social</p>
+              <h2>Social Metadata</h2>
+            </div>
+            <dl class="snapshot-list" id="social-list"></dl>
+          </article>
+
+          <article class="panel">
+            <div class="section-heading">
+              <p class="eyebrow">Technical</p>
+              <h2>Indexing & Infrastructure</h2>
+            </div>
+            <dl class="snapshot-list" id="technical-list"></dl>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a href="https://digitalheroesco.com" target="_blank" rel="noreferrer">Built for Digital Heroes Training Task</a>
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
